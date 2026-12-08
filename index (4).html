@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<script>document.documentElement.classList.add("js")</script>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giulia Rodríguez — Content Creator &amp; Host</title>
+<meta name="description" content="Giulia Rodríguez — social media content creator and host for premium wine and spirits brands, events and community.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --ink: #111110;
+    --soft: #6e6c67;
+    --line: #d9d6cf;
+    --pink: #f6d3dd;
+    --sans: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --serif: "Instrument Serif", Georgia, serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 40px; }
+
+  .big { font-weight: 700; letter-spacing: -.045em; line-height: .92; }
+  .it { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; }
+  .btn { display: inline-block; border: 1px solid var(--ink); border-radius: 999px; padding: 9px 20px; font-size: 13px; font-weight: 500; transition: background .2s, color .2s; white-space: nowrap; }
+  .btn:hover { background: var(--ink); color: var(--bg); }
+
+  nav { position: sticky; top: 0; z-index: 10; background: var(--pink); transition: background .2s; }
+  nav.scrolled { background: var(--bg); border-bottom: 1px solid var(--line); }
+  nav .wrap { height: 60px; display: flex; align-items: center; justify-content: space-between; }
+  nav .name { font-size: 14px; font-weight: 500; }
+  nav ul { list-style: none; display: flex; gap: 22px; font-size: 14px; }
+  nav ul a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  .hero { background: var(--pink); padding: 70px 0 64px; }
+  .hero h1 { font-size: clamp(52px, 9vw, 124px); }
+  .hero h1 .it { font-size: 1.04em; }
+  .hero .row { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-top: 34px; }
+  .hero .row p { font-size: 17px; max-width: 420px; }
+
+  .strip { border-bottom: 1px solid var(--line); }
+  .strip p { text-align: center; padding: 22px 0; font-size: 17px; }
+
+  .head { padding: 110px 0 48px; display: flex; justify-content: space-between; align-items: end; gap: 24px; }
+  .head h2 { font-size: clamp(56px, 8.4vw, 116px); }
+  .head p { font-size: 17px; margin-top: 18px; max-width: 420px; }
+
+  .project { border-top: 1px solid var(--line); padding: 34px 0 64px; }
+  .p-top { display: grid; grid-template-columns: 70px 1fr auto; gap: 20px; align-items: baseline; margin-bottom: 26px; }
+  .p-top .num { font-family: var(--serif); font-style: italic; font-size: 28px; }
+  .p-top h3 { font-size: clamp(30px, 3.6vw, 46px); font-weight: 600; letter-spacing: -.035em; line-height: 1; }
+  .p-top .meta { text-align: right; font-size: 12px; color: var(--soft); line-height: 1.5; }
+  .p-body { display: grid; grid-template-columns: 70px 1fr; gap: 20px; }
+  .p-body > div { min-width: 0; }
+  .p-text { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; margin-top: 26px; }
+  .p-text p { font-size: 16px; max-width: 520px; }
+  .stats { display: flex; gap: 36px; flex-wrap: wrap; }
+  .stat b { display: block; font-size: 34px; font-weight: 600; letter-spacing: -.04em; line-height: 1; }
+  .stat span { display: block; font-size: 12px; color: var(--soft); margin-top: 6px; max-width: 170px; }
+
+  .row4, .row3 { display: grid; gap: 12px; }
+  .row4 { grid-template-columns: repeat(4, 1fr); }
+  .row3 { grid-template-columns: repeat(3, 1fr); }
+  .row4 figure, .row3 figure { min-width: 0; }
+  .cap { font-size: 12px; font-weight: 500; margin-bottom: 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ph { aspect-ratio: 4 / 5; overflow: hidden; background: #ebe8e1; }
+  .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+  figure:hover .ph img { transform: scale(1.03); }
+  .sub { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--soft); margin-top: 7px; }
+  .feed img { width: 100%; }
+
+  .dark { background: var(--ink); color: var(--bg); padding-bottom: 90px; margin-top: 60px; }
+  .dark .head h2 { color: var(--pink); }
+  .dark .btn { border-color: var(--bg); }
+  .dark .btn:hover { background: var(--bg); color: var(--ink); }
+  .list { border-top: 1px solid #3a3936; }
+  .list div { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 16px 0; border-bottom: 1px solid #3a3936; font-size: 15px; }
+  .list div b { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 30px; line-height: 1; white-space: nowrap; }
+
+  .hello { padding: 120px 0 100px; }
+  .hello h2 { font-size: clamp(80px, 14vw, 200px); }
+  .hello .lead { font-family: var(--serif); font-size: clamp(26px, 2.8vw, 36px); line-height: 1.2; max-width: 720px; margin-top: 30px; }
+  .hello .cols { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+  footer { border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; justify-content: space-between; padding-top: 20px; padding-bottom: 30px; font-size: 12px; color: var(--soft); }
+
+  @media (max-width: 860px) {
+    .wrap { padding: 0 18px; }
+    nav ul { display: none; }
+    .hero { padding: 44px 0 40px; }
+    .hero .row { flex-direction: column; align-items: start; }
+    .strip p { font-size: 15px; padding: 18px 0; }
+    .head { padding: 72px 0 32px; flex-direction: column; align-items: start; }
+    .p-top { grid-template-columns: 40px 1fr; }
+    .p-top .meta { grid-column: 2; text-align: left; }
+    .p-body { grid-template-columns: 1fr; }
+    .p-body > .spacer { display: none; }
+    .p-text { grid-template-columns: 1fr; gap: 22px; }
+    .row4, .row3 { grid-template-columns: 1fr 1fr; }
+    .row3 figure:nth-child(3):last-child { grid-column: span 2; }
+    .row3 figure:nth-child(3):last-child .ph { aspect-ratio: 4 / 3; }
+    .list div { font-size: 14px; }
+    .list div b { font-size: 24px; }
+    footer .wrap { flex-direction: column; gap: 4px; }
+  }
+
+  /* ---------- interactive layer ---------- */
+  .progress { position: fixed; top: 0; left: 0; height: 2px; width: 0; background: var(--ink); z-index: 30; }
+  nav ul a.active { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* hero words */
+  .js .hero h1 .w { display: inline-block; opacity: 0; transform: translateY(.35em); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+  .js .hero h1.in .w { opacity: 1; transform: none; }
+
+  /* reveal on scroll */
+  .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+  .js .reveal.in { opacity: 1; transform: none; }
+  .js .row3 figure, .js .row4 figure { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+  .js .row3.in figure, .js .row4.in figure { opacity: 1; transform: none; }
+  .row3.in figure:nth-child(2), .row4.in figure:nth-child(2) { transition-delay: .08s; }
+  .row3.in figure:nth-child(3), .row4.in figure:nth-child(3) { transition-delay: .16s; }
+  .row4.in figure:nth-child(4) { transition-delay: .24s; }
+
+  /* marquee */
+  .marquee { overflow: hidden; border-bottom: 1px solid var(--line); }
+  .marquee .track { display: flex; width: max-content; animation: slide 32s linear infinite; }
+  .marquee:hover .track { animation-play-state: paused; }
+  .marquee span.item { padding: 22px 0; font-size: 17px; white-space: nowrap; }
+  .marquee span.dot { padding: 22px 26px; font-size: 17px; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  /* project title hover */
+  .p-top h3 { transition: letter-spacing .4s ease; }
+  .project:hover .p-top h3 { letter-spacing: -.02em; }
+  .p-top .num { transition: transform .4s ease; display: inline-block; }
+  .project:hover .p-top .num { transform: translateX(6px); }
+
+  /* numbers list */
+  .list div { transition: padding .3s ease, background .3s ease; cursor: default; }
+  .list div:hover { padding-left: 14px; padding-right: 14px; background: #1d1c1a; }
+  .list div:hover b { color: var(--pink); }
+
+  /* buttons */
+  .btn { position: relative; overflow: hidden; }
+
+  /* view cursor */
+  .cursor { position: fixed; left: 0; top: 0; z-index: 40; width: 78px; height: 78px; margin: -39px 0 0 -39px; border-radius: 50%; background: var(--pink); color: var(--ink); display: grid; place-items: center; font-size: 12px; font-weight: 600; pointer-events: none; transform: scale(0); transition: transform .25s ease; }
+  .cursor.on { transform: scale(1); }
+  .ph { cursor: none; }
+  @media (hover: none) { .cursor { display: none; } .ph { cursor: pointer; } }
+
+  /* lightbox */
+  .lb { position: fixed; inset: 0; z-index: 50; background: rgba(17,17,16,.94); display: none; align-items: center; justify-content: center; }
+  .lb.open { display: flex; }
+  .lb img { max-width: min(88vw, 900px); max-height: 82vh; object-fit: contain; animation: pop .35s ease; }
+  .lb .lb-cap { position: absolute; left: 0; right: 0; bottom: 22px; text-align: center; color: var(--bg); font-size: 13px; }
+  .lb button { position: absolute; background: none; border: 0; color: var(--bg); font: 500 14px var(--sans); cursor: pointer; padding: 16px; }
+  .lb .x { top: 10px; right: 14px; }
+  .lb .prev { left: 10px; top: 50%; transform: translateY(-50%); font-size: 28px; }
+  .lb .next { right: 10px; top: 50%; transform: translateY(-50%); font-size: 28px; }
+  @keyframes pop { from { opacity: 0; transform: scale(.97); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .js .reveal, .js .row3 figure, .js .row4 figure, .js .hero h1 .w { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .marquee .track { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<div class="cursor" id="cursor">View</div>
+<nav id="nav">
+  <div class="wrap">
+    <a class="name" href="#top">giulia rodríguez</a>
+    <ul>
+      <li><a href="#work">work</a></li>
+      <li><a href="#events">events</a></li>
+      <li><a href="#numbers">numbers</a></li>
+      <li><a href="#hello">contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1 class="big">Content that<br>feels like <span class="it">being there.</span></h1>
+    <div class="row">
+      <p>Social media content creator and host for premium wine and spirits brands, events and communities.</p>
+      <a class="btn" href="#work">See the work</a>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-label="Reels, stories, photo direction, copy, community, events, hosting, wine, spirits"><div class="track"><span class="item">Reels</span><span class="dot">✱</span><span class="item">Stories</span><span class="dot">✱</span><span class="item">Photo direction</span><span class="dot">✱</span><span class="item">Copy</span><span class="dot">✱</span><span class="item">Community</span><span class="dot">✱</span><span class="item">Events</span><span class="dot">✱</span><span class="item"><span class="it">Hosting, too.</span></span><span class="dot">✱</span><span class="item">Wine</span><span class="dot">✱</span><span class="item">Spirits</span><span class="dot">✱</span><span class="item"><span class="it">Good times.</span></span><span class="dot">✱</span><span class="item">Reels</span><span class="dot">✱</span><span class="item">Stories</span><span class="dot">✱</span><span class="item">Photo direction</span><span class="dot">✱</span><span class="item">Copy</span><span class="dot">✱</span><span class="item">Community</span><span class="dot">✱</span><span class="item">Events</span><span class="dot">✱</span><span class="item"><span class="it">Hosting, too.</span></span><span class="dot">✱</span><span class="item">Wine</span><span class="dot">✱</span><span class="item">Spirits</span><span class="dot">✱</span><span class="item"><span class="it">Good times.</span></span><span class="dot">✱</span></div></div>
+
+<section id="work">
+  <div class="wrap">
+    <div class="reveal head">
+      <div>
+        <h2 class="big">The Work.</h2>
+        <p>Premium wine and spirits brands from the US and Italy, with OneTeam since July 2025.</p>
+      </div>
+      <a class="btn" href="#hello">Get in touch</a>
+    </div>
+
+    <article class="project" id="howler">
+      <div class="p-top">
+        <span class="num">01</span>
+        <h3>Howler Head Whiskey</h3>
+        <div class="meta">Kentucky straight bourbon<br>164K followers</div>
+      </div>
+      <div class="p-body">
+        <div class="spacer"></div>
+        <div>
+          <div class="row4">
+            <figure><div class="cap">Giveaway</div><div class="ph"><img src="howlerhead-top-1.jpg" alt="Ultimate Party Pack giveaway"></div><div class="sub"><span>Party pack</span><span>Carousel</span></div></figure>
+            <figure><div class="cap">Howlerween</div><div class="ph"><img src="howlerhead-top-2.jpg" alt="Howlerween drink lineup"></div><div class="sub"><span>Drink lineup</span><span>Carousel</span></div></figure>
+            <figure><div class="cap">Game day</div><div class="ph"><img src="howlerhead-top-3.jpg" alt="Game-day tailgate"></div><div class="sub"><span>Tailgate</span><span>Post</span></div></figure>
+            <figure><div class="cap">Banana bourbon</div><div class="ph"><img src="howlerhead-top-4.jpg" alt="Banana bourbon at the bar"></div><div class="sub"><span>At the bar</span><span>Carousel</span></div></figure>
+          </div>
+          <div class="reveal p-text">
+            <p>A bourbon brand with a sense of humor: giveaways, seasonal drink lineups, game-day tailgates and bar moments, plus festival content from its Jungle Tour.</p>
+            <div class="stats"><div class="stat"><b data-count="2×">2×</b><span>impressions, Q2 → Q3 2026</span></div></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="project" id="mezzacorona">
+      <div class="p-top">
+        <span class="num">02</span>
+        <h3>Mezzacorona</h3>
+        <div class="meta">Italian wine<br>19.3K followers</div>
+      </div>
+      <div class="p-body">
+        <div class="spacer"></div>
+        <div>
+          <div class="row3">
+            <figure><div class="cap">Holiday serve</div><div class="ph"><img src="mezzacorona-top-1.jpg" alt="Holiday Pinot Grigio serve"></div><div class="sub"><span>Pinot Grigio</span><span>Reel</span></div></figure>
+            <figure><div class="cap">Winter gifting</div><div class="ph"><img src="mezzacorona-top-2.jpg" alt="Winter gifting"></div><div class="sub"><span>Pinot Grigio · DiNotte</span><span>Post</span></div></figure>
+            <figure><div class="cap">Get ready with me</div><div class="ph"><img src="mezzacorona-top-3.jpg" alt="Get ready with me reel"></div><div class="sub"><span>Night out</span><span>Reel</span></div></figure>
+          </div>
+          <div class="reveal p-text">
+            <p>“The Italian way of life in every sip.” Holiday serves, seasonal gifting and get-ready-with-me reels that put the bottle in the middle of the celebration.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="project" id="rutherford">
+      <div class="p-top">
+        <span class="num">03</span>
+        <h3>Rutherford Hill</h3>
+        <div class="meta">Napa Valley winery<br>11.8K followers</div>
+      </div>
+      <div class="p-body">
+        <div class="spacer"></div>
+        <div>
+          <div class="row3">
+            <figure><div class="cap">Cheers to harvest</div><div class="ph"><img src="rutherford-top-1.jpg" alt="Harvest toast reel"></div><div class="sub"><span>Harvest 2026</span><span>Reel</span></div></figure>
+            <figure><div class="cap">The process</div><div class="ph"><img src="rutherford-top-2.jpg" alt="The process reel"></div><div class="sub"><span>Harvest 2026</span><span>Reel</span></div></figure>
+            <figure><div class="cap">Show me harvest season</div><div class="ph"><img src="rutherford-top-3.jpg" alt="Show me harvest season reel"></div><div class="sub"><span>Harvest 2026</span><span>Reel</span></div></figure>
+          </div>
+          <div class="reveal p-text">
+            <p>Harvest told from inside the winery: the crew, the grapes and the process, in reels and social-native formats.</p>
+            <div class="stats">
+              <div class="stat"><b data-count="+131%">+131%</b><span>engagements, Q2 → Q3 2026</span></div>
+              <div class="stat"><b data-count="+95%">+95%</b><span>organic impressions, same posting volume</span></div>
+              <div class="stat"><b data-count="13K">13K</b><span>views on one harvest reel</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="project" id="chimney">
+      <div class="p-top">
+        <span class="num">04</span>
+        <h3>Chimney Rock</h3>
+        <div class="meta">Stags Leap District, Napa<br>17.7K followers</div>
+      </div>
+      <div class="p-body">
+        <div class="spacer"></div>
+        <div>
+          <div class="row3">
+            <figure><div class="cap">Harvest 2026</div><div class="ph"><img src="chimneyrock-top-1.jpg" alt="Harvest Q&A reel"></div><div class="sub"><span>Q&amp;A</span><span>Reel</span></div></figure>
+            <figure><div class="cap">The crew</div><div class="ph"><img src="chimneyrock-top-2.jpg" alt="Harvest team toast"></div><div class="sub"><span>Harvest toast</span><span>Post</span></div></figure>
+            <figure><div class="cap">A word of thanks</div><div class="ph"><img src="chimneyrock-top-3.jpg" alt="A word of thanks"></div><div class="sub"><span>Gratitude, in season</span><span>Carousel</span></div></figure>
+          </div>
+          <div class="reveal p-text">
+            <p>The people who make the wine, alongside a refined feed for an elegant Cabernet estate. Among the best posts of the quarter.</p>
+            <div class="stats">
+              <div class="stat"><b data-count="5.2%">5.2%</b><span>engagement rate in Q3 2026, the highest of my accounts</span></div>
+              <div class="stat"><b data-count="+60%">+60%</b><span>impressions, Q2 → Q3 2026</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="events">
+  <div class="wrap">
+    <div class="reveal head">
+      <div>
+        <h2 class="big">Events.</h2>
+        <p>Partnerships, hosting and brand experiences people come back for.</p>
+      </div>
+    </div>
+
+    <article class="project">
+      <div class="p-top">
+        <span class="num">05</span>
+        <h3>Día de Muertos at Alaya</h3>
+        <div class="meta">Alaya Studio × Milagro y Desastre<br>Mexico City, 2026</div>
+      </div>
+      <div class="p-body">
+        <div class="spacer"></div>
+        <div>
+          <div class="row3">
+            <figure><div class="cap">Flores para quienes vinieron antes</div><div class="ph"><img src="alaya-muertos-1.jpg" alt="Event announcement"></div><div class="sub"><span>Announcement</span><span>Carousel</span></div></figure>
+            <figure><div class="cap">The workshop</div><div class="ph"><img src="alaya-muertos-2.jpg" alt="Flower workshop"></div><div class="sub"><span>Flower arrangements</span><span>Event</span></div></figure>
+            <figure><div class="cap">The practice</div><div class="ph"><img src="alaya-muertos-3.jpg" alt="Yoga practice"></div><div class="sub"><span>Yoga</span><span>Event</span></div></figure>
+          </div>
+          <div class="reveal p-text">
+            <p>A wellness experience with a floral atelier: a yoga practice followed by a workshop making Día de Muertos flower arrangements.</p>
+            <div class="stats"><div class="stat"><b>Sold out</b><span>both groups</span></div></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="p-top">
+        <span class="num">06</span>
+        <h3>Alaya Studio</h3>
+        <div class="meta"><a href="https://www.instagram.com/alayastudioyoga/" target="_blank" rel="noopener">@alayastudioyoga</a><br>Apr 2026 – present</div>
+      </div>
+      <div class="p-body">
+        <div class="spacer"></div>
+        <div>
+          <figure class="reveal feed"><img src="alaya-grid.jpg" alt="Alaya Studio Instagram feed"></figure>
+          <div class="reveal p-text">
+            <p>A community built from zero: two local collaborations a month, full moon practices, meditation circles and donation drives.</p>
+            <div class="stats">
+              <div class="stat"><b>0 → 388</b><span>followers since launch</span></div>
+              <div class="stat"><b data-count="+71%">+71%</b><span>attendance, Sept → Oct 2026</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="p-top">
+        <span class="num">07</span>
+        <h3>SXSW &amp; Peach Socks</h3>
+        <div class="meta">Freelance<br>Austin · Mexico City</div>
+      </div>
+      <div class="p-body">
+        <div class="spacer"></div>
+        <div>
+          <div class="row3">
+            <figure><div class="cap">Lucky Stash</div><div class="ph"><img src="sxsw-1.jpg" alt="Lucky Stash at SXSW"></div><div class="sub"><span>SXSW</span><span>Activation</span></div></figure>
+            <figure><div class="cap">Lucky Stash</div><div class="ph"><img src="sxsw-2.jpg" alt="Lucky Stash at SXSW"></div><div class="sub"><span>SXSW</span><span>Installation</span></div></figure>
+            <figure><div class="cap">Peach Socks</div><div class="ph"><img src="peach-1.jpg" alt="Peach Socks anniversary"></div><div class="sub"><span>Anniversary</span><span>Event</span></div></figure>
+          </div>
+          <div class="reveal p-text">
+            <p>Designed and installed Lucky Stash Tequila's brand activation at SXSW in Austin, from concept to installation, and created the concept and space for Peach Socks' anniversary party, built around collaborations with artists.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="dark" id="numbers">
+  <div class="wrap">
+    <div class="reveal head">
+      <div>
+        <h2 class="big">The Numbers.</h2>
+        <p>Content is creative. Growth is measured.</p>
+      </div>
+      <a class="btn" href="#hello">Get in touch</a>
+    </div>
+    <div class="reveal list">
+      <div><span>Followers across the wine and spirits brands I work on</span><b data-count="200K+">200K+</b></div>
+      <div><span>Engagements in one quarter, Rutherford Hill</span><b data-count="+131%">+131%</b></div>
+      <div><span>Views on one harvest reel</span><b data-count="13K">13K</b></div>
+      <div><span>Engagement rate, Chimney Rock, Q3 2026</span><b data-count="5.2%">5.2%</b></div>
+      <div><span>Reporting saved every quarter with dashboards I built for 16 accounts</span><b data-count="112 h">112 h</b></div>
+      <div><span>Día de Muertos at Alaya, both groups</span><b>Sold out</b></div>
+      <div><span>Languages: English, Spanish, Italian</span><b data-count="3">3</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="hello" id="hello">
+  <div class="wrap">
+    <h2 class="big reveal">Hello.</h2>
+    <p class="reveal lead">I'm Giulia, a content creator and social media manager from Mexico City, creating since 2023. If you're building a team for next season, I'd love to hear from you.</p>
+    <div class="reveal cols">
+      <a class="btn" href="mailto:giulia14.ru@gmail.com">giulia14.ru@gmail.com</a>
+      <a class="btn" href="tel:+525554165438">+52 55 5416 5438</a>
+      <a class="btn" href="https://www.linkedin.com/in/giulia-rodriguez-310750210" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="x" id="lbx" aria-label="Close">Close ✕</button>
+  <button class="prev" id="lbp" aria-label="Previous">←</button>
+  <img id="lbi" alt="">
+  <button class="next" id="lbn" aria-label="Next">→</button>
+  <div class="lb-cap" id="lbc"></div>
+</div>
+
+<footer>
+  <div class="wrap"><span>© 2026 Giulia Rodríguez</span><span>Content creator &amp; host</span></div>
+</footer>
+
+<script>
+  // The nav turns light once you scroll past the pink hero.
+  var nav = document.getElementById('nav'), hero = document.getElementById('top');
+  function onScroll() { nav.classList.toggle('scrolled', window.scrollY > hero.offsetHeight - 60); }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // Hide photos that haven't been uploaded yet, and any row left empty.
+  function hide(img) {
+    var fig = img.closest('figure');
+    if (!fig) { img.remove(); return; }
+    var row = fig.parentElement;
+    fig.remove();
+    if (row && (row.classList.contains('row3') || row.classList.contains('row4')) && !row.querySelector('figure')) row.remove();
+  }
+  document.querySelectorAll('figure img').forEach(function (img) {
+    if (img.complete && img.naturalWidth === 0) hide(img);
+    else img.addEventListener('error', function () { hide(img); });
+  });
+
+  // ---------- interactive layer ----------
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // hero: split headline into words and fade them in
+  var h1 = document.querySelector('.hero h1');
+  (function split(node) {
+    Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+      if (n.nodeType === 3) {
+        var frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+          var w = document.createElement('span'); w.className = 'w'; w.textContent = part; frag.appendChild(w);
+        });
+        node.replaceChild(frag, n);
+      } else if (n.nodeType === 1 && n.tagName !== 'BR') split(n);
+    });
+  })(h1);
+  h1.querySelectorAll('.w').forEach(function (w, i) { w.style.transitionDelay = (i * 0.07) + 's'; });
+  requestAnimationFrame(function () { setTimeout(function () { h1.classList.add('in'); }, 120); });
+
+  // count-up
+  function countUp(el) {
+    var raw = el.getAttribute('data-count');
+    var m = raw.match(/^([+]?)(\d+(?:\.\d+)?)(.*)$/); if (!m || reduce) return;
+    var end = parseFloat(m[2]), dec = (m[2].split('.')[1] || '').length, t0 = null, dur = 1200;
+    function step(t) {
+      if (!t0) t0 = t; var k = Math.min(1, (t - t0) / dur); k = 1 - Math.pow(1 - k, 3);
+      el.textContent = m[1] + (end * k).toFixed(dec) + m[3];
+      if (k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  // reveal on scroll
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      e.target.querySelectorAll('[data-count]').forEach(countUp);
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal, .row3, .row4').forEach(function (el) { io.observe(el); });
+
+  // progress bar + active nav link
+  var bar = document.getElementById('progress');
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav ul a'));
+  var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  window.addEventListener('scroll', function () {
+    var h = document.documentElement;
+    bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+    var y = window.scrollY + 140, cur = -1;
+    sections.forEach(function (sec, i) { if (sec && sec.offsetTop <= y) cur = i; });
+    links.forEach(function (a, i) { a.classList.toggle('active', i === cur); });
+  }, { passive: true });
+
+  // view cursor over photos
+  var cur = document.getElementById('cursor');
+  document.addEventListener('mousemove', function (e) { cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px'; });
+  document.querySelectorAll('.ph, .feed').forEach(function (el) {
+    el.addEventListener('mouseenter', function () { cur.classList.add('on'); });
+    el.addEventListener('mouseleave', function () { cur.classList.remove('on'); });
+  });
+
+  // lightbox
+  var lb = document.getElementById('lb'), lbi = document.getElementById('lbi'), lbc = document.getElementById('lbc'), list = [], idx = 0;
+  function gather() { list = Array.prototype.slice.call(document.querySelectorAll('.ph img, .feed img')); }
+  function show(i) {
+    idx = (i + list.length) % list.length; var img = list[idx];
+    lbi.src = img.src; lbi.alt = img.alt;
+    var fig = img.closest('figure'), cap = fig && fig.querySelector('.cap'), proj = img.closest('.project');
+    var title = proj ? proj.querySelector('h3').textContent : '';
+    lbc.textContent = title + (cap ? ' · ' + cap.textContent : '');
+  }
+  function open(img) { gather(); show(list.indexOf(img)); lb.classList.add('open'); document.body.style.overflow = 'hidden'; cur.classList.remove('on'); }
+  function close() { lb.classList.remove('open'); document.body.style.overflow = ''; }
+  document.addEventListener('click', function (e) {
+    var img = e.target.closest('.ph img, .feed img'); if (img) open(img);
+  });
+  document.getElementById('lbx').onclick = close;
+  document.getElementById('lbp').onclick = function () { show(idx - 1); };
+  document.getElementById('lbn').onclick = function () { show(idx + 1); };
+  lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(idx - 1); if (e.key === 'ArrowRight') show(idx + 1);
+  });
+  var tx = null;
+  lb.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) { if (tx === null) return; var dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) show(idx + (dx < 0 ? 1 : -1)); tx = null; });
+</script>
+</body>
+</html>
